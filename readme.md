@@ -43,6 +43,24 @@ This will force repulling and rebuilding.
 
 After running either of these commands, the Restack UI will be available at http://localhost:5233
 
+## Build the Sphinx documentation
+
+[Chat events and message history](docs/source/index.rst) covers the [agent_chat example](agent_chat/README.md).
+
+Run these commands from the repository root with uv and Python 3.13 in Bash or WSL.
+The first two commands create a separate documentation environment and install
+the locked wheels. Python 3.13 is for the docs only. Repeat the last command
+to rebuild offline.
+
+```bash
+uv venv --python 3.13 docs/.venv
+uv pip install --python docs/.venv/bin/python --only-binary :all: --require-hashes -r docs/requirements.txt
+docs/.venv/bin/python -I -m sphinx -E -n -W -b html docs/source docs/_build/html
+```
+
+Open `docs/_build/html/index.html` in a browser. AutoAPI reads Python source
+without importing the application. Warnings and unresolved project references fail the build.
+
 ## Contributing
 
 We welcome contributions to this repository. If you have an example you'd like to add or improvements to existing examples, please feel free to submit a pull request.
